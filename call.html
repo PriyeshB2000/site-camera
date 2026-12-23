@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self'">
+<title>Call</title><link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;gap:24px;padding:24px;box-sizing:border-box;text-align:center;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#n{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums}
+a{display:block;padding:18px 56px;border-radius:99px;background:#0b7a3e;color:#fff;font-size:20px;font-weight:600;text-decoration:none}
+a:focus-visible{outline:3px solid #ff7a66;outline-offset:3px}[hidden]{display:none}
+</style></head><body><div id="n"></div><a id="c" hidden>Call</a>
+<script>
+/* The number comes after # in the link. That part stays in the browser and is never sent to the server. */
+function show(){const d=location.hash.replace(/\D/g,''),n=document.getElementById('n'),c=document.getElementById('c');
+  if(!/^\d{10,13}$/.test(d)){n.textContent='No phone number in this link';c.hidden=true;return}
+  const t='+'+d;n.textContent=d.length===12&&d.startsWith('91')?d.slice(2,7)+' '+d.slice(7):t;c.href='tel:'+t;c.hidden=false;location.href='tel:'+t}
+addEventListener('hashchange',show);show();
+</script></body></html>

@@ -1,5 +1,5 @@
 /* Keeps the camera working without internet. Newest version is used when online. */
-const N='sitecam-1',F=['./','index.html','map.json','icon.png'];
+const N='sitecam-2',F=['./','index.html','call.html','map.json','icon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(N).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==N).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
